@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Support Portal</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <a class="brand" asp-controller="Home" asp-action="Index">🎫 Support Portal</a>
+        <div class="nav-links">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <span class="welcome">Hi, @User.Identity!.Name (@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)</span>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Admin" asp-action="Index">All Tickets</a>
+                }
+                else
+                {
+                    <a asp-controller="Tickets" asp-action="Index">My Tickets</a>
+                    <a asp-controller="Tickets" asp-action="Create">New Ticket</a>
+                }
+                <a asp-controller="Account" asp-action="Logout">Logout</a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login">Login</a>
+                <a asp-controller="Account" asp-action="Register">Register</a>
+            }
+        </div>
+    </nav>
+</header>
+<main class="container">
+    @RenderBody()
+</main>
+<footer class="footer">&copy; @DateTime.Now.Year - Customer Support Portal</footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

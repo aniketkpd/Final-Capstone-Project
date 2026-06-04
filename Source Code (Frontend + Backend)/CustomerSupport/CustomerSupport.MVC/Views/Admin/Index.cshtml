@@ -1,0 +1,40 @@
+@model List<CustomerSupport.MVC.Models.TicketViewModel>
+@{ ViewData["Title"] = "All Tickets (Admin)"; }
+<h2>All Tickets</h2>
+<p id="ajax-msg" style="display:none;font-weight:bold;"></p>
+@if (!Model.Any())
+{
+    <p class="empty">No tickets in the system yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+        <tr><th>#</th><th>Title</th><th>Customer</th><th>Status</th><th>Created</th><th>Change Status (AJAX)</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.TicketId</td>
+                <td><strong>@t.Title</strong><br/><small>@t.Description</small></td>
+                <td>@t.CustomerName<br/><small>@t.CustomerEmail</small></td>
+                <td><span class="status @t.Status.ToLower()">@t.Status</span></td>
+                <td>@t.CreatedDate.ToLocalTime().ToString("g")</td>
+                <td>
+                    <form class="ajax-status-form inline" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@t.TicketId" />
+                        <select name="status">
+                            <option value="Open" selected="@(t.Status=="Open")">Open</option>
+                            <option value="InProgress" selected="@(t.Status=="InProgress")">In Progress</option>
+                            <option value="Closed" selected="@(t.Status=="Closed")">Closed</option>
+                        </select>
+                        <button class="btn small primary" type="submit">Update</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

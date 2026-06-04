@@ -1,0 +1,18 @@
+@model CustomerSupport.MVC.Models.CreateTicketViewModel
+@{ ViewData["Title"] = "New Ticket"; }
+<div class="card form-card">
+    <h2>Create Ticket</h2>
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="All" class="error"></div>
+        <label>Title</label>
+        <input asp-for="Title" />
+        <span asp-validation-for="Title" class="error"></span>
+
+        <label>Description</label>
+        <textarea asp-for="Description" rows="6"></textarea>
+        <span asp-validation-for="Description" class="error"></span>
+
+        <button class="btn primary" type="submit">Submit Ticket</button>
+        <a class="btn" asp-action="Index">Cancel</a>
+    </form>
+</div>

@@ -1,0 +1,12 @@
+@{ ViewData["Title"] = "Home"; }
+<section class="hero">
+    <h1>Customer Support Portal</h1>
+    <p>Create, track, and resolve support tickets in one place.</p>
+    @if (!(User.Identity?.IsAuthenticated ?? false))
+    {
+        <div class="cta">
+            <a class="btn primary" asp-controller="Account" asp-action="Login">Login</a>
+            <a class="btn" asp-controller="Account" asp-action="Register">Register</a>
+        </div>
+    }
+</section>

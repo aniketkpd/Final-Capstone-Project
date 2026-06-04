@@ -1,0 +1,31 @@
+@model List<CustomerSupport.MVC.Models.TicketViewModel>
+@{ ViewData["Title"] = "My Tickets"; }
+<div class="page-header">
+    <h2>My Tickets</h2>
+    <div>
+        <button id="refresh-tickets" class="btn">⟳ Refresh (AJAX)</button>
+        <a class="btn primary" asp-action="Create">+ New Ticket</a>
+    </div>
+</div>
+<table class="table">
+    <thead><tr><th>#</th><th>Title</th><th>Status</th><th>Created</th><th></th></tr></thead>
+    <tbody id="tickets-tbody">
+    @if (!Model.Any())
+    {
+        <tr><td colspan="5" class="empty">You haven't created any tickets yet.</td></tr>
+    }
+    else
+    {
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.TicketId</td>
+                <td>@t.Title</td>
+                <td><span class="status @t.Status.ToLower()">@t.Status</span></td>
+                <td>@t.CreatedDate.ToLocalTime().ToString("g")</td>
+                <td><a asp-action="Details" asp-route-id="@t.TicketId">View</a></td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>

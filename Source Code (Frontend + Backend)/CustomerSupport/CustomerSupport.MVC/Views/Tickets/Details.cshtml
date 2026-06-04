@@ -1,0 +1,11 @@
+@model CustomerSupport.MVC.Models.TicketViewModel
+@{ ViewData["Title"] = $"Ticket #{Model.TicketId}"; }
+<div class="card">
+    <h2>@Model.Title</h2>
+    <p><span class="status @Model.Status.ToLower()">@Model.Status</span></p>
+    <p><strong>Created:</strong> @Model.CreatedDate.ToLocalTime().ToString("g")</p>
+    @if (Model.UpdatedDate.HasValue) { <p><strong>Updated:</strong> @Model.UpdatedDate.Value.ToLocalTime().ToString("g")</p> }
+    <hr />
+    <p>@Model.Description</p>
+    <a class="btn" asp-action="Index">Back</a>
+</div>

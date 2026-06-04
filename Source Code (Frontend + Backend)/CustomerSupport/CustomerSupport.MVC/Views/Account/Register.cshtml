@@ -1,0 +1,21 @@
+@model CustomerSupport.MVC.Models.RegisterViewModel
+@{ ViewData["Title"] = "Register"; }
+<div class="card form-card">
+    <h2>Create Account</h2>
+    <form asp-action="Register" method="post">
+        <div asp-validation-summary="All" class="error"></div>
+        <label>Name</label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name" class="error"></span>
+
+        <label>Email</label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email" class="error"></span>
+
+        <label>Password</label>
+        <input asp-for="Password" type="password" />
+        <span asp-validation-for="Password" class="error"></span>
+
+        <button class="btn primary" type="submit">Register</button>
+    </form>
+</div>

@@ -1,0 +1,116 @@
+================================================================
+GitHub Copilot / AI Prompt Log
+Project: Customer Engagement & Service Analytics (.NET 8)
+Author : Aniket Singh
+Period : 02 Jun 2026 – 03 Jun 2026
+Tooling: GitHub Copilot Chat (VS Code), Copilot inline completions
+================================================================
+
+Format per entry:
+  [#] <YYYY-MM-DD HH:MM>  file/area
+      Prompt   : "<exact prompt typed into Copilot Chat>"
+      Outcome  : <accepted | edited | rejected> – short note
+----------------------------------------------------------------
+
+[1] 2026-06-02 18:05  CustomerSupport.API/Models/Customer.cs
+    Prompt : "Generate a C# 8 POCO class 'Customer' with Id, Name,
+              Email (unique), PasswordHash, Role (enum-like string),
+              and a navigation collection of Tickets. Use
+              DataAnnotations for required + max length."
+    Outcome: accepted – minor edit: changed Role default to "Customer".
+
+[2] 2026-06-02 18:08  CustomerSupport.API/Models/Ticket.cs
+    Prompt : "Create a Ticket entity with TicketStatus enum
+              (Open=0, InProgress=1, Closed=2), CreatedDate default
+              UtcNow, nullable UpdatedDate, FK CustomerId."
+    Outcome: accepted as-is.
+
+[3] 2026-06-02 18:17  CustomerSupport.API/Services/JwtService.cs
+    Prompt : "Write a JwtService that issues an HS256 JWT with sub,
+              email and role claims, expiry from configuration, and
+              a Validate method that returns ClaimsPrincipal."
+    Outcome: edited – swapped SymmetricSecurityKey to use
+              Encoding.UTF8.GetBytes from appsettings.
+
+[4] 2026-06-02 18:22  CustomerSupport.API/Controllers/AuthController.cs
+    Prompt : "Generate Register and Login endpoints using BCrypt.Net
+              for hashing and JwtService for token issuing. Return
+              ProblemDetails on failure."
+    Outcome: accepted – added FluentValidation hook later.
+
+[5] 2026-06-02 18:30  CustomerSupport.API/Controllers/TicketsController.cs
+    Prompt : "Create a CRUD controller for Ticket. Customer can only
+              read/update their own tickets, Admin sees all. Use
+              EF Core async APIs and return DTOs not entities."
+    Outcome: edited – tightened role check, used [Authorize(Roles=...)].
+
+[6] 2026-06-02 19:10  CustomerSupport.API/Data/AppDbContext.cs
+    Prompt : "Configure fluent API: Customer.Email unique index;
+              Ticket.Customer FK with cascade delete."
+    Outcome: accepted.
+
+[7] 2026-06-02 19:25  CustomerSupport.API/Program.cs
+    Prompt : "Wire up Serilog (console + rolling file), Swagger with
+              JWT bearer scheme, CORS for MVC origin, and global
+              exception middleware that emits ProblemDetails."
+    Outcome: edited – replaced placeholder cors origin with config.
+
+[8] 2026-06-02 20:02  CustomerSupport.MVC/Views/Tickets/Index.cshtml
+    Prompt : "Render a Bootstrap 5 table of tickets with status badge,
+              and an AJAX fetch that reloads on filter change."
+    Outcome: accepted – swapped jQuery for fetch() API.
+
+[9] 2026-06-02 20:18  CustomerSupport.MVC/Controllers/AccountController.cs
+    Prompt : "Login action: POST to API /api/auth/login, store JWT in
+              an HttpOnly cookie, then redirect to /Tickets."
+    Outcome: accepted.
+
+[10] 2026-06-02 21:05  Database/01_schema.sql
+     Prompt : "Generate idempotent SQL Server DDL for Customers and
+               Tickets matching my EF Core entities. Include a trigger
+               that auto-updates UpdatedDate on UPDATE."
+     Outcome: accepted – added CHECK constraint on Role.
+
+[11] 2026-06-02 21:14  Database/02_seed.sql
+     Prompt : "Insert one admin and two customer accounts plus four
+               sample tickets across different statuses."
+     Outcome: accepted.
+
+[12] 2026-06-02 22:00  Tests/TicketServiceTests.cs
+     Prompt : "Write xUnit tests with Moq for TicketService:
+               GetById_NotOwner_ThrowsForbidden,
+               Create_ValidatesTitleLength,
+               UpdateStatus_NonAdmin_Forbidden."
+     Outcome: accepted – added one extra test for trigger behavior.
+
+[13] 2026-06-02 22:35  .github/workflows/ci.yml
+     Prompt : "GitHub Actions YAML: matrix on net8.0, restore, build,
+               test, docker build & push to GHCR on main branch."
+     Outcome: edited – pinned actions to SHAs.
+
+[14] 2026-06-02 23:10  CustomerSupport.API/Dockerfile
+     Prompt : "Multi-stage Dockerfile for ASP.NET Core 8 Web API,
+               non-root user, expose 8080, healthcheck on /health."
+     Outcome: accepted.
+
+[15] 2026-06-03 04:30  Documentation/Architecture.md
+     Prompt : "Produce an ASCII architecture diagram showing browser,
+               MVC, API, EF Core, SQL Server, and the conceptual MCP
+               AI agent block."
+     Outcome: edited – relabeled blocks to match project names.
+
+[16] 2026-06-03 04:38  CustomerSupport.MVC/Views/Admin/Index.cshtml
+     Prompt : "Admin dashboard listing all tickets with inline status
+               dropdown that PUTs to the API via fetch."
+     Outcome: accepted.
+
+================================================================
+Notes / Reflection
+----------------------------------------------------------------
+- Copilot was strongest for boilerplate (entities, EF config,
+  DTOs, Razor scaffolds) and weakest on cross-cutting security
+  decisions (role checks, JWT validation), which required manual
+  review.
+- All AI-generated code passed through code review and unit tests
+  before commit. No production secret was ever pasted into a prompt.
+================================================================
