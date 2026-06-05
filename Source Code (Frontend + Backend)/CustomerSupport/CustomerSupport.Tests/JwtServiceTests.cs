@@ -9,6 +9,7 @@ namespace CustomerSupport.Tests;
 // Tests for JwtService. We verify that the generated token contains the expected claims and is properly signed.
 public class JwtServiceTests
 {
+    // Test that generating a token for a customer returns a valid JWT with the expected claims.
     [Fact]
     public void Generate_Returns_Token_With_Expected_Claims()
     {

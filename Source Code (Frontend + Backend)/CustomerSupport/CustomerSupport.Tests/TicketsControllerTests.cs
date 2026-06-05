@@ -12,6 +12,8 @@ namespace CustomerSupport.Tests;
 // Tests for TicketsController. We use an in-memory database seeded with test data and verify that the controller methods return the expected results based on the user role and ticket ownership.
 public class TicketsControllerTests
 {
+
+    // Helper method to seed the in-memory database with test data. We create two customers, one admin, and two tickets owned by the customers.
     private static AppDbContext SeedDb()
     {
         var db = TestHelpers.NewDb();
@@ -28,6 +30,9 @@ public class TicketsControllerTests
         return db;
     }
 
+
+    // Test that a customer can only see their own tickets when calling GetAll.
+
     [Fact]
     public async Task Customer_GetAll_Returns_Only_Own_Tickets()
     {
@@ -42,6 +47,9 @@ public class TicketsControllerTests
         Assert.All(list, t => Assert.Equal(1, t.CustomerId));
     }
 
+
+    // Test that an admin can see all tickets when calling GetAll.
+
     [Fact]
     public async Task Admin_GetAll_Returns_All_Tickets()
     {
@@ -54,6 +62,10 @@ public class TicketsControllerTests
         var list = Assert.IsAssignableFrom<IEnumerable<TicketDto>>(ok.Value);
         Assert.Equal(2, list.Count());
     }
+
+
+
+    // Test that creating a ticket as a customer sets the correct customer ID and default status.
 
     [Fact]
     public async Task Create_Adds_Ticket_For_Current_User_With_Open_Status()
@@ -71,6 +83,9 @@ public class TicketsControllerTests
         Assert.Equal(3, db.Tickets.Count());
     }
 
+
+    // Test that a customer cannot access another user's ticket when calling Get.
+
     [Fact]
     public async Task Customer_Cannot_Access_Other_Users_Ticket()
     {
@@ -82,6 +97,9 @@ public class TicketsControllerTests
         Assert.IsType<ForbidResult>(result.Result);
     }
 
+
+
+    // Test that an admin can update the status of any ticket.
     [Fact]
     public async Task Admin_Updates_Ticket_Status()
     {
@@ -98,6 +116,10 @@ public class TicketsControllerTests
         Assert.NotNull(db.Tickets.Find(10)!.UpdatedDate);
     }
 
+
+
+    // Test that updating the status of a non-existent ticket returns not found.
+
     [Fact]
     public async Task UpdateStatus_Returns_NotFound_For_Missing_Ticket()
     {
@@ -109,6 +131,8 @@ public class TicketsControllerTests
         Assert.IsType<NotFoundResult>(result.Result);
     }
 
+
+    // Test that an admin can delete any ticket.
     [Fact]
     public async Task Admin_Deletes_Ticket()
     {

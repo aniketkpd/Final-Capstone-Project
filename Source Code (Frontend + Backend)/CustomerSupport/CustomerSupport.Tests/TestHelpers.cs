@@ -11,6 +11,7 @@ namespace CustomerSupport.Tests;
 // Helper methods for tests. We create a new in-memory database for each test and provide a method to set the user context on controllers.
 internal static class TestHelpers
 {
+    // Create a new in-memory database context for testing.
     public static AppDbContext NewDb()
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()
@@ -19,6 +20,8 @@ internal static class TestHelpers
         return new AppDbContext(options);
     }
 
+
+    // Create a new JWT configuration for testing.
     public static IConfiguration NewJwtConfig() =>
         new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
@@ -28,6 +31,8 @@ internal static class TestHelpers
             ["Jwt:ExpiresMinutes"] = "60"
         }).Build();
 
+
+    // Set the user context on a controller for testing. This allows us to simulate authenticated requests with specific user IDs and roles.
     public static void SetUser(this ControllerBase ctrl, int userId, string role)
     {
         var identity = new ClaimsIdentity(new[]
